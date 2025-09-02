@@ -90,8 +90,8 @@
   vars:
     conn_name: "{{ item.conn_name | default(ansible_default_ipv4.interface) }}"
     type: "{{
-        item.type if item.conn_name is defined else
-        'ethernet' if ansible_default_ipv4.type == 'ether' else generic
+        item.type if item.type is defined else
+        'ethernet' if ansible_default_ipv4.type == 'ether' else 'generic'
       }}"
   notify: restart networkmanager
   loop: "{{ networkmanager_connections }}"
